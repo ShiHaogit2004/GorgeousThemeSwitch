@@ -1,6 +1,12 @@
 MIT License
 
 Copyright (c) 2026 ShiHao
+Copyright (c) 2026 GorgeousThemeSwitch Web contributors
+
+This project is a web reinterpretation of WpfGorgeousThemeSwitch
+(https://github.com/SunnyDesignor/WpfGorgeousThemeSwitch),
+Copyright (c) SunnyDesignor, licensed under the MIT License.
+The original vector path data is used under the terms of that license.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

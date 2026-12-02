@@ -1,0 +1,70 @@
+{
+  "name": "gorgeous-theme-switch",
+  "version": "1.0.0",
+  "description": "A reusable, dependency-free day/night theme switch for the web, with Web Component, React and Vue adapters.",
+  "type": "module",
+  "main": "./dist/gts.cjs",
+  "module": "./dist/gts.esm.js",
+  "style": "./dist/gts.css",
+  "unpkg": "./dist/gts.iife.js",
+  "jsdelivr": "./dist/gts.iife.js",
+  "exports": {
+    ".": {
+      "import": "./dist/gts.esm.js",
+      "require": "./dist/gts.cjs"
+    },
+    "./react": {
+      "import": "./dist/react.js",
+      "require": "./dist/react.cjs"
+    },
+    "./vue": {
+      "import": "./dist/vue.js",
+      "require": "./dist/vue.cjs"
+    },
+    "./style.css": "./dist/gts.css",
+    "./dist/*": "./dist/*"
+  },
+  "files": [
+    "dist",
+    "src",
+    "examples",
+    "build.mjs",
+    "screenshots",
+    "README.md",
+    "LICENSE",
+    "README-zh.md"
+  ],
+  "sideEffects": [
+    "**/*.css",
+    "dist/gts.iife.js"
+  ],
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "peerDependencies": {
+    "react": ">=17",
+    "vue": ">=3"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.9"
+  },
+  "keywords": [
+    "theme-switch",
+    "dark-mode",
+    "day-night",
+    "toggle",
+    "web-component",
+    "react",
+    "vue",
+    "svg"
+  ],
+  "license": "MIT"
+}

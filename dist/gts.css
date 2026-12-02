@@ -1,0 +1,298 @@
+/* ==========================================================================
+   GorgeousThemeSwitch — component styles
+   Prefix: gts-  /  BEM: .gts, .gts__frame, ...
+   All durations are multiplied by --gts-motion (1 = original speed,
+   0.5 = twice as fast, 0.0001 = instant). The core sets it inline.
+   ========================================================================== */
+
+.gts {
+  /* palette — override through the `colors` option or CSS variables */
+  --gts-day-sky: #4685c0;
+  --gts-night-sky: #171e33;
+  --gts-sun: #f3c62b;
+  --gts-moon: #c4c9d4;
+  --gts-crater: #9a9fb2;
+  --gts-star: #ffffff;
+  --gts-cloud: #ffffff;
+  --gts-cloud-soft: rgba(255, 255, 255, 0.533);
+  --gts-glow: #ffffff;
+  --gts-sun-hi: #fff5ce;
+  --gts-sun-shade: #4d3a00;
+  --gts-moon-hi: #ffffff;
+  --gts-moon-shade: #c9ae6a;
+  --gts-sun-shadow: rgba(19, 27, 38, 0.62);
+  --gts-moon-shadow: rgba(42, 47, 58, 0.5);
+  --gts-shadow: rgba(16, 26, 43, 0.55);
+  --gts-shadow-soft: rgba(16, 26, 43, 0.18);
+  --gts-rim-line: rgba(92, 97, 112, 0.32);
+  --gts-rim-shadow: rgba(0, 0, 0, 0.34);
+  --gts-focus: #8a6c00;
+  --gts-ease-in-out: cubic-bezier(0.455, 0.03, 0.515, 0.955);
+  --gts-ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  /* geometry, set inline by the core */
+  --gts-size: 40px;
+  --gts-scale: 1;
+  --gts-motion: 1;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gts-label-gap, calc(var(--gts-size) * 0.3));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  vertical-align: middle;
+}
+
+.gts:focus {
+  outline: none;
+}
+
+.gts:disabled {
+  cursor: not-allowed;
+}
+
+.gts:disabled .gts__viewport {
+  opacity: 0.4;
+}
+
+.gts--label-left {
+  flex-direction: row-reverse;
+}
+
+.gts__viewport {
+  position: relative;
+  display: block;
+  flex: none;
+  width: calc(100px * var(--gts-scale));
+  height: calc(40px * var(--gts-scale));
+  border-radius: calc(20px * var(--gts-scale));
+  box-shadow:
+    0 14px 30px -18px var(--gts-shadow),
+    0 2px 6px -2px var(--gts-shadow-soft);
+  transition: width calc(500ms * var(--gts-motion)) var(--gts-ease-in-out);
+}
+
+.gts:focus-visible .gts__viewport {
+  outline: 2px solid var(--gts-focus);
+  outline-offset: 5px;
+}
+
+.gts__frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100px;
+  height: 40px;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: var(--gts-day-sky);
+  transform: scale(var(--gts-scale));
+  transform-origin: 0 0;
+  transition:
+    width calc(500ms * var(--gts-motion)) var(--gts-ease-in-out),
+    background-color calc(700ms * var(--gts-motion)) var(--gts-ease-in-out);
+}
+
+.gts.is-night .gts__frame {
+  background-color: var(--gts-night-sky);
+  transition:
+    width calc(500ms * var(--gts-motion)) var(--gts-ease-in-out),
+    background-color calc(600ms * var(--gts-motion)) var(--gts-ease-out);
+}
+
+.gts__art {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100px;
+  height: 40px;
+  overflow: hidden;
+  transition: transform calc(500ms * var(--gts-motion)) var(--gts-ease-in-out);
+}
+
+.gts__rim {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  border-radius: 20px;
+  box-shadow:
+    inset 0 0 0 1px var(--gts-rim-line),
+    inset 0 0 4px 0 var(--gts-rim-shadow);
+  opacity: 1;
+  pointer-events: none;
+  transition: opacity calc(500ms * var(--gts-motion)) var(--gts-ease-in-out);
+}
+
+.gts__label {
+  display: block;
+  white-space: nowrap;
+  color: inherit;
+  font-size: var(--gts-label-size, clamp(11px, calc(var(--gts-size) * 0.36), 48px));
+  font-weight: var(--gts-label-weight, 500);
+  letter-spacing: 0.005em;
+  transition: color calc(600ms * var(--gts-motion)) var(--gts-ease-in-out);
+}
+
+.gts--no-label .gts__label {
+  display: none;
+}
+
+/* Auto-fold: 42 / 41 design px wide, night scene shifted by -59 px. */
+.gts.is-collapsed .gts__viewport {
+  width: calc(42px * var(--gts-scale));
+}
+
+.gts.is-collapsed.is-night .gts__viewport {
+  width: calc(41px * var(--gts-scale));
+}
+
+.gts.is-collapsed .gts__frame {
+  width: 42px;
+}
+
+.gts.is-collapsed.is-night .gts__frame {
+  width: 41px;
+}
+
+.gts.is-collapsed .gts__rim {
+  opacity: 0;
+}
+
+.gts.is-collapsed.is-night .gts__art {
+  transform: translateX(-59px);
+}
+
+/* Sun hover: rotate the sun group, fade in the glossy mask. */
+.gts__sun {
+  transform-box: view-box;
+  transform-origin: 16.5px 20px;
+  transition: transform calc(700ms * var(--gts-motion)) var(--gts-ease-in-out);
+}
+
+.gts__thumb:hover .gts__sun {
+  transform: rotate(30deg);
+  transition-duration: calc(600ms * var(--gts-motion));
+}
+
+.gts__gloss {
+  opacity: 0;
+  transition: opacity calc(500ms * var(--gts-motion)) var(--gts-ease-in-out);
+}
+
+.gts__thumb:hover .gts__gloss {
+  opacity: 1;
+}
+
+.gts--no-hover .gts__thumb:hover .gts__sun {
+  transform: none;
+}
+
+.gts--no-hover .gts__thumb:hover .gts__gloss {
+  opacity: 0;
+}
+
+/* Base transforms that the core animates with the Web Animations API. */
+.gts__thumb {
+  transform: translateX(4px);
+}
+
+.gts__moon {
+  transform: translateX(34px);
+}
+
+.gts__stars {
+  transform: translateY(-36px);
+}
+
+/* SVG paints use the component palette. */
+.gts__sun-base {
+  fill: var(--gts-sun);
+}
+
+.gts__moon-base {
+  fill: var(--gts-moon);
+}
+
+.gts__crater {
+  fill: var(--gts-crater);
+}
+
+.gts__star-shape {
+  fill: var(--gts-star);
+}
+
+.gts__cloud-soft {
+  fill: var(--gts-cloud);
+  fill-opacity: 0.533;
+}
+
+.gts__cloud-solid {
+  fill: var(--gts-cloud);
+}
+
+.gts__glow-1 {
+  fill: var(--gts-glow);
+  fill-opacity: 0.067;
+}
+
+.gts__glow-2,
+.gts__glow-3 {
+  fill: var(--gts-glow);
+  fill-opacity: 0.133;
+}
+
+.gts__sun-stop-hi {
+  stop-color: var(--gts-sun-hi);
+}
+
+.gts__sun-stop-shade {
+  stop-color: var(--gts-sun-shade);
+}
+
+.gts__moon-stop-hi {
+  stop-color: var(--gts-moon-hi);
+}
+
+.gts__moon-stop-shade {
+  stop-color: var(--gts-moon-shade);
+}
+
+.gts__sun-shadow-stop {
+  flood-color: var(--gts-sun-shadow);
+}
+
+.gts__moon-shadow-stop {
+  flood-color: var(--gts-moon-shadow);
+}
+
+
+/* Used while initialising a persisted / system theme so the first paint
+   does not animate from the opposite theme. */
+.gts--instant,
+.gts--instant * {
+  transition: none !important;
+}
+
+/* The optional custom element is inline by default. */
+gorgeous-theme-switch {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Hidden helper for the custom element's generated button wrapper. */
+.gts-host {
+  display: inline-block;
+}

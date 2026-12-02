@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GorgeousThemeSwitch · 昼夜主题开关组件</title>
+  <meta name="description" content="可复用的昼夜主题开关：纯 SVG、零依赖，支持 Web Component、React、Vue，可调尺寸、速度、自动折叠、页面主题同步与持久化。" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23171e33'/%3E%3Cpath d='M100,50 C72.4,50 50,72.4 50,100 C50,72.4 27.6,50 0,50 C27.6,50 50,27.6 50,0 C50,27.6 72.4,50 100,50 Z' fill='%23f3c62b'/%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(location.search);
+        var dark = params.get('theme') === 'night';
+        if (localStorage.getItem('gts-demo-persist') === '1') {
+          var stored = localStorage.getItem('gts-demo');
+          if (stored === 'dark') dark = true;
+          if (stored === 'light') dark = false;
+        }
+        if (dark) document.documentElement.dataset.theme = 'dark';
+      } catch (error) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="dist/gts.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient__day"></div>
+    <div class="ambient__night"></div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="GorgeousThemeSwitch 首页">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <path d="M100,50 C72.38589,50 50,72.38589 50,100 C50,72.38589 27.61411,50 0,50 C27.61411,50 50,27.61411 50,0 C50,27.61411 72.38589,50 100,50 z" fill="#f3c62b" />
+        </svg>
+      </span>
+      <span class="brand__name">
+        GorgeousThemeSwitch
+        <span class="brand__tag">Web Component · React · Vue</span>
+      </span>
+    </a>
+
+    <a class="topbar__link" href="https://github.com/SunnyDesignor/WpfGorgeousThemeSwitch" target="_blank" rel="noreferrer">
+      原项目 GitHub
+      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.6 3H9v4.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </a>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Web Component · React · Vue</p>
+      <h1 class="hero__title" id="hero-title">昼夜主题开关</h1>
+      <p class="hero__sub">
+        一个可以直接放进真实页面的主题开关。纯 SVG、零依赖、可访问；
+        尺寸、速度、折叠、配色、页面主题同步和持久化都是运行时选项。
+      </p>
+
+      <div class="hero__stage">
+        <div class="hero__switch" id="hero-switch"></div>
+      </div>
+      <noscript><p class="hero__hint">此演示需要启用 JavaScript 才能绘制开关。</p></noscript>
+
+      <p class="hero__hint" data-hint>
+        点击切换昼夜 · 页面主题会一起变化
+      </p>
+
+      <ul class="hero__meta" aria-label="组件特性">
+        <li>纯 SVG</li>
+        <li>零依赖</li>
+        <li>Web Component</li>
+        <li>React / Vue</li>
+        <li>prefers-reduced-motion</li>
+      </ul>
+    </section>
+
+    <section class="playground" aria-labelledby="playground-title">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Playground</p>
+          <h2 class="section-title" id="playground-title">把它调成你页面里的样子</h2>
+        </div>
+        <p class="section-sub">
+          拖动滑杆或在真实页面里调用同样的 options。主开关、页面主题和代码片段会即时更新。
+        </p>
+      </div>
+
+      <div class="playground__body">
+        <div class="controls">
+          <div class="control">
+            <div class="control__head">
+              <label for="size">尺寸</label>
+              <output id="size-value" for="size">96 px</output>
+            </div>
+            <input id="size" type="range" min="32" max="128" step="4" value="96" />
+            <p class="control__hint">组件高度，内部按 100 × 40 设计坐标缩放。</p>
+          </div>
+
+          <div class="control">
+            <div class="control__head">
+              <label for="speed">速度</label>
+              <output id="speed-value" for="speed">1.0×</output>
+            </div>
+            <input id="speed" type="range" min="0.25" max="2.5" step="0.25" value="1" />
+            <p class="control__hint">所有关键帧、折叠和颜色过渡同步缩放。</p>
+          </div>
+
+          <div class="control-grid">
+            <label class="option"><input type="checkbox" id="autofold" /> <span>自动折叠</span></label>
+            <label class="option"><input type="checkbox" id="showlabel" checked /> <span>显示文字</span></label>
+            <label class="option"><input type="checkbox" id="syncpage" checked /> <span>同步页面主题</span></label>
+            <label class="option"><input type="checkbox" id="persist" /> <span>记住选择</span></label>
+            <label class="option"><input type="checkbox" id="animate" checked /> <span>播放动画</span></label>
+          </div>
+
+          <div class="control control--select">
+            <label for="palette">配色</label>
+            <select id="palette">
+              <option value="classic">经典 / Classic</option>
+              <option value="midnight">午夜 / Midnight</option>
+              <option value="ember">余烬 / Ember</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="playground__side">
+          <div class="mini-preview">
+            <div class="mini-preview__head">
+              <span class="mini-preview__title">同步预览</span>
+              <span class="setting__meta">22 px</span>
+            </div>
+            <div id="mini-switch"></div>
+            <p class="mini-preview__hint">同一份状态的小尺寸实例，适合设置面板。</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-block__bar">
+              <span>vanilla.js</span>
+              <button class="copy-button" id="copy-code" type="button">复制</button>
+            </div>
+            <pre><code id="snippet"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="frameworks" aria-labelledby="frameworks-title">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Adapters</p>
+          <h2 class="section-title" id="frameworks-title">一个核心，三种调用方式</h2>
+        </div>
+        <p class="section-sub">
+          核心是一个零依赖的 Web Component；React / Vue 封装只负责绑定状态与事件。
+        </p>
+      </div>
+
+      <div class="framework-grid">
+        <article class="code-card">
+          <div class="code-card__bar"><span>React</span><span class="code-card__tag">useGorgeousTheme</span></div>
+          <pre><code>import GorgeousThemeSwitch, {
+  useGorgeousTheme,
+} from 'gorgeous-theme-switch/react';
+import 'gorgeous-theme-switch/style.css';
+
+const { switchProps } = useGorgeousTheme({
+  persist: true,
+});
+
+&lt;GorgeousThemeSwitch
+  {...switchProps}
+  size={96}
+  autoFold
+  showLabel
+  labels={{ off: '切换深色', on: '切换浅色' }}
+/&gt;</code></pre>
+        </article>
+
+        <article class="code-card">
+          <div class="code-card__bar"><span>Vue</span><span class="code-card__tag">Composition API</span></div>
+          <pre><code>&lt;script setup&gt;
+import GorgeousThemeSwitch, {
+  useGorgeousTheme,
+} from 'gorgeous-theme-switch/vue';
+import 'gorgeous-theme-switch/style.css';
+
+const { switchProps } = useGorgeousTheme({
+  persist: true,
+});
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;GorgeousThemeSwitch
+    v-bind="switchProps"
+    :size="96"
+    auto-fold
+    show-label
+    :labels="{ off: '切换深色', on: '切换浅色' }"
+  /&gt;
+&lt;/template&gt;</code></pre>
+        </article>
+
+        <article class="code-card">
+          <div class="code-card__bar"><span>Vanilla / HTML</span><span class="code-card__tag">zero build</span></div>
+          <pre><code>&lt;link rel="stylesheet" href="dist/gts.css" /&gt;
+&lt;script src="dist/gts.iife.js"&gt;&lt;/script&gt;
+
+&lt;div id="theme"&gt;&lt;/div&gt;
+&lt;script&gt;
+  new GorgeousThemeSwitch('#theme', {
+    size: 96,
+    autoFold: true,
+    showLabel: true,
+    labels: { off: '切换深色', on: '切换浅色' },
+    syncDocument: true,
+    persist: true,
+  });
+&lt;/script&gt;</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section class="details" aria-label="设置与实现说明">
+      <div class="detail">
+        <h2 class="detail__title">Options / 可选项</h2>
+        <ul class="options">
+          <li><span class="options__name"><code>size</code></span><span>32–320 px，或 <code>xs</code> / <code>sm</code> / <code>md</code> / <code>lg</code> / <code>xl</code> / <code>hero</code>。</span></li>
+          <li><span class="options__name"><code>speed</code></span><span>0.25×–4×，缩放所有 JS 关键帧与 CSS 过渡。</span></li>
+          <li><span class="options__name"><code>autoFold</code></span><span>指针离开时收拢成 42 / 41 px 圆钮；<code>autoFoldDelay</code> 可延迟。</span></li>
+          <li><span class="options__name"><code>showLabel</code> / <code>labels</code></span><span>显示“切换深色 / 切换浅色”，可自定义文案、位置、字号。</span></li>
+          <li><span class="options__name"><code>syncDocument</code></span><span>同步 <code>data-theme</code>、<code>color-scheme</code>、暗色 class 和 theme-color。</span></li>
+          <li><span class="options__name"><code>persist</code> / <code>system</code></span><span>localStorage 记忆，或首次跟随 <code>prefers-color-scheme</code>。</span></li>
+          <li><span class="options__name"><code>colors</code> / <code>--gts-*</code></span><span>天空、太阳、月亮、星星、云和月坑颜色都可覆盖。</span></li>
+        </ul>
+        <a class="text-link" href="README-zh.md">完整 API、事件与参数表 → 中文 README</a>
+      </div>
+
+      <div class="detail">
+        <h2 class="detail__title">Integration / 真实页面</h2>
+        <ul class="notes">
+          <li>
+            <b>单一状态源</b>
+            <span>用 <code>useGorgeousTheme</code> 把 <code>switchProps</code> 绑到多个开关，页面主题只由它控制。</span>
+          </li>
+          <li>
+            <b>页面不用关心颜色</b>
+            <span>组件只负责日月场景；页面背景和文字继续用你自己的 CSS 变量与 <code>[data-theme]</code> 选择器。</span>
+          </li>
+          <li>
+            <b>完整语义</b>
+            <span><code>role="switch"</code>、<code>aria-checked</code>、空格/回车、焦点环和 reduced-motion 都已处理。</span>
+          </li>
+          <li>
+            <b>框架外也能用</b>
+            <span>IIFE 构建会自动注册 <code>&lt;gorgeous-theme-switch&gt;</code>，也可以直接 <code>new GorgeousThemeSwitch()</code>。</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>复刻自 <a href="https://github.com/SunnyDesignor/WpfGorgeousThemeSwitch" target="_blank" rel="noreferrer">SunnyDesignor / WpfGorgeousThemeSwitch</a></span>
+    <span class="footer__tech">HTML · CSS · JavaScript · React · Vue</span>
+  </footer>
+
+  <script src="dist/gts.iife.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
