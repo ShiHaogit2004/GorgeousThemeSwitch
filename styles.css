@@ -869,6 +869,12 @@ select:focus-visible {
   text-decoration-color: currentColor;
 }
 
+.footer__credits {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
 .footer__tech {
   font-family: var(--mono);
   font-size: 10px;
