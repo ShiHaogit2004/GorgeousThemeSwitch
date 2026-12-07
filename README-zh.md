@@ -2,8 +2,6 @@
 
 [English](README.md) · **简体中文**
 
-**在线体验 →** [GorgeousThemeSwitch Playground](https://shihaogit2004.github.io/GorgeousThemeSwitch/)
-
 一个可复用的 **白天 / 黑夜主题开关**：纯 SVG、零依赖、可访问，同时提供 **Web Component / React / Vue** 三种调用方式。
 
 还原自 [SunnyDesignor / WpfGorgeousThemeSwitch](https://github.com/SunnyDesignor/WpfGorgeousThemeSwitch) 的 WPF `ToggleButton` 样式，并把原本固定的控件抽象成了一套带选项、事件和页面主题同步的 Web 组件。
@@ -23,6 +21,10 @@
 - **可自定义配色**：天空、太阳、月亮、月坑、星星、云、光晕、边缘高光/阴影都可以通过 `colors` 或 `--gts-*` CSS 变量覆盖。
 - **完整交互语义**：`role="switch"`、`aria-checked`、空格/回车、焦点环、`prefers-reduced-motion`。
 - **仍然保留原始细节**：66 → 63 的回弹、月亮滑入、云层二次回弹、5 颗星依次闪烁，以及自动折叠的 `42 / 41 / −59` 几何参数。
+
+## 在线体验
+
+打开 **[在线 Playground](https://shihaogit2004.github.io/GorgeousThemeSwitch/)**，无需安装。可以直接调整尺寸、速度、自动折叠、文字、配色、页面主题同步和持久化，并复制生成的代码片段。
 
 ## 快速开始
 

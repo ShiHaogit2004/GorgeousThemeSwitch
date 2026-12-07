@@ -2,8 +2,6 @@
 
 **English** · [简体中文](README-zh.md)
 
-**Try it online →** [GorgeousThemeSwitch Playground](https://shihaogit2004.github.io/GorgeousThemeSwitch/)
-
 A reusable **day/night theme switch** built with pure SVG: dependency-free, accessible, and available as a **Web Component, React component, and Vue component**.
 
 It is a web reinterpretation of the WPF `ToggleButton` style from [SunnyDesignor / WpfGorgeousThemeSwitch](https://github.com/SunnyDesignor/WpfGorgeousThemeSwitch), turning the fixed control into a configurable web component with options, events, and page-theme integration.
@@ -23,6 +21,10 @@ Night state after auto-fold:
 - **Themeable**: sky, sun, moon, craters, stars, clouds, glow, rim highlights, and shadows can be overridden through `colors` or `--gts-*` CSS variables.
 - **Accessible by default**: `role="switch"`, `aria-checked`, Space/Enter, a visible focus ring, and `prefers-reduced-motion`.
 - **Original details preserved**: the 66 → 63 rebound, the moon slide, the secondary cloud bounce, the five staggered stars, and the `42 / 41 / −59` auto-fold geometry.
+
+## Try it
+
+Open the **[online Playground](https://shihaogit2004.github.io/GorgeousThemeSwitch/)** — no install required. Adjust size, speed, auto-fold, labels, palette, page theme sync, and persistence, then copy the generated snippet.
 
 ## Quick start
 
