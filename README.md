@@ -45,7 +45,7 @@ The Playground exposes the same list, grouped in the palette select. Priority is
 
 ## Try it
 
-Open the **[online Playground](https://shihaogit2004.github.io/GorgeousThemeSwitch/)** — no install required. Adjust size, speed, auto-fold, labels, palette, page theme sync, and persistence, then copy the generated snippet.
+Open the **[online Playground](https://shihaogit2004.github.io/GorgeousThemeSwitch/?v=20261207)** — no install required. Adjust size, speed, auto-fold, labels, palette, page theme sync, and persistence, then copy the generated snippet.
 
 ## Quick start
 
@@ -329,7 +329,7 @@ Attribute changes are applied to the existing instance through `setOptions`; the
 
 ## Demo and examples
 
-Open the [online Playground](https://shihaogit2004.github.io/GorgeousThemeSwitch/) or `index.html` at the repository root to run the full demo (screenshots: [day page](screenshots/day-page.png) / [night page](screenshots/night-page.png)). The bundled demo UI is in Chinese, but the component API and examples are language-neutral.
+Open the [online Playground](https://shihaogit2004.github.io/GorgeousThemeSwitch/?v=20261207) or `index.html` at the repository root to run the full demo (screenshots: [day page](screenshots/day-page.png) / [night page](screenshots/night-page.png)). The bundled demo UI is in Chinese, but the component API and examples are language-neutral.
 
 
 Real-page examples:

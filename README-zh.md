@@ -45,7 +45,7 @@ Playground 的“配色”下拉框按同样顺序分组展示。优先级：**C
 
 ## 在线体验
 
-打开 **[在线 Playground](https://shihaogit2004.github.io/GorgeousThemeSwitch/)**，无需安装。可以直接调整尺寸、速度、自动折叠、文字、配色、页面主题同步和持久化，并复制生成的代码片段。
+打开 **[在线 Playground](https://shihaogit2004.github.io/GorgeousThemeSwitch/?v=20261207)**，无需安装。可以直接调整尺寸、速度、自动折叠、文字、配色、页面主题同步和持久化，并复制生成的代码片段。
 
 ## 快速开始
 
@@ -331,7 +331,7 @@ new GorgeousThemeSwitch('#theme', {
 
 ## 演示与示例
 
-打开[在线 Playground](https://shihaogit2004.github.io/GorgeousThemeSwitch/)，或直接打开仓库根目录的 `index.html` 运行完整演示页（截图：[白天整页](screenshots/day-page.png) / [夜间整页](screenshots/night-page.png)）。
+打开[在线 Playground](https://shihaogit2004.github.io/GorgeousThemeSwitch/?v=20261207)，或直接打开仓库根目录的 `index.html` 运行完整演示页（截图：[白天整页](screenshots/day-page.png) / [夜间整页](screenshots/night-page.png)）。
 
 
 真实页面示例：
