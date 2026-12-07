@@ -2,6 +2,8 @@
 
 **English** · [简体中文](README-zh.md)
 
+**Try it online →** [GorgeousThemeSwitch Playground](https://shihaogit2004.github.io/GorgeousThemeSwitch/)
+
 A reusable **day/night theme switch** built with pure SVG: dependency-free, accessible, and available as a **Web Component, React component, and Vue component**.
 
 It is a web reinterpretation of the WPF `ToggleButton` style from [SunnyDesignor / WpfGorgeousThemeSwitch](https://github.com/SunnyDesignor/WpfGorgeousThemeSwitch), turning the fixed control into a configurable web component with options, events, and page-theme integration.
@@ -302,7 +304,7 @@ Attribute changes are applied to the existing instance through `setOptions`; the
 
 ## Demo and examples
 
-Open `index.html` at the repository root to run the full demo (screenshots: [day page](screenshots/day-page.png) / [night page](screenshots/night-page.png)). The bundled demo UI is in Chinese, but the component API and examples are language-neutral.
+Open the [online Playground](https://shihaogit2004.github.io/GorgeousThemeSwitch/) or `index.html` at the repository root to run the full demo (screenshots: [day page](screenshots/day-page.png) / [night page](screenshots/night-page.png)). The bundled demo UI is in Chinese, but the component API and examples are language-neutral.
 
 Real-page examples:
 

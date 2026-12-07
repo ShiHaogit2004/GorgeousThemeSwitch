@@ -2,6 +2,8 @@
 
 [English](README.md) · **简体中文**
 
+**在线体验 →** [GorgeousThemeSwitch Playground](https://shihaogit2004.github.io/GorgeousThemeSwitch/)
+
 一个可复用的 **白天 / 黑夜主题开关**：纯 SVG、零依赖、可访问，同时提供 **Web Component / React / Vue** 三种调用方式。
 
 还原自 [SunnyDesignor / WpfGorgeousThemeSwitch](https://github.com/SunnyDesignor/WpfGorgeousThemeSwitch) 的 WPF `ToggleButton` 样式，并把原本固定的控件抽象成了一套带选项、事件和页面主题同步的 Web 组件。
@@ -304,7 +306,7 @@ new GorgeousThemeSwitch('#theme', {
 
 ## 演示与示例
 
-直接打开仓库根目录的 `index.html` 即可运行完整演示页（截图：[白天整页](screenshots/day-page.png) / [夜间整页](screenshots/night-page.png)）。
+打开[在线 Playground](https://shihaogit2004.github.io/GorgeousThemeSwitch/)，或直接打开仓库根目录的 `index.html` 运行完整演示页（截图：[白天整页](screenshots/day-page.png) / [夜间整页](screenshots/night-page.png)）。
 
 真实页面示例：
 

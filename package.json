@@ -2,6 +2,7 @@
   "name": "gorgeous-theme-switch",
   "version": "1.0.0",
   "description": "A reusable, dependency-free day/night theme switch for the web, with Web Component, React and Vue adapters.",
+  "homepage": "https://shihaogit2004.github.io/GorgeousThemeSwitch/",
   "type": "module",
   "main": "./dist/gts.cjs",
   "module": "./dist/gts.esm.js",
