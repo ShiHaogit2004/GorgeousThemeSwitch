@@ -22,6 +22,12 @@ Night state after auto-fold:
 - **Accessible by default**: `role="switch"`, `aria-checked`, Space/Enter, a visible focus ring, and `prefers-reduced-motion`.
 - **Original details preserved**: the 66 → 63 rebound, the moon slide, the secondary cloud bounce, the five staggered stars, and the `42 / 41 / −59` auto-fold geometry.
 
+## Color presets
+
+The demo ships with eight curated palettes: Classic, Klein Blue, Hermès Orange, Morandi, Sage, Cyber, Midnight, and Ember. Pick one in the Playground; every preset maps to the same `colors` keys and `--gts-*` variables, so you can keep tuning it.
+
+![Palette presets](screenshots/palettes.png)
+
 ## Try it
 
 Open the **[online Playground](https://shihaogit2004.github.io/GorgeousThemeSwitch/)** — no install required. Adjust size, speed, auto-fold, labels, palette, page theme sync, and persistence, then copy the generated snippet.
@@ -308,6 +314,7 @@ Attribute changes are applied to the existing instance through `setOptions`; the
 
 Open the [online Playground](https://shihaogit2004.github.io/GorgeousThemeSwitch/) or `index.html` at the repository root to run the full demo (screenshots: [day page](screenshots/day-page.png) / [night page](screenshots/night-page.png)). The bundled demo UI is in Chinese, but the component API and examples are language-neutral.
 
+
 Real-page examples:
 
 ```bash
@@ -359,7 +366,7 @@ examples/                 # React / Vue real-page examples
 ```
 
 The demo page also works over `file://`; alternatively run `npx serve .`.
-Query parameters: `?theme=night`, `?autofold=1`, `?persist=1`.
+Query parameters: `?theme=night`, `?autofold=1`, `?persist=1`, `?palette=klein` (also `hermes`, `morandi`, `sage`, `cyber`, `midnight`, `ember`).
 
 ## Accessibility
 

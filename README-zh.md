@@ -22,6 +22,12 @@
 - **完整交互语义**：`role="switch"`、`aria-checked`、空格/回车、焦点环、`prefers-reduced-motion`。
 - **仍然保留原始细节**：66 → 63 的回弹、月亮滑入、云层二次回弹、5 颗星依次闪烁，以及自动折叠的 `42 / 41 / −59` 几何参数。
 
+## 色系
+
+演示页内置八套配色：经典、克莱因蓝、爱马仕橙、莫兰迪、鼠尾草、赛博、午夜、余烬。在 Playground 的“配色”中选择即可；每套色系都对应同一组 `colors` 键和 `--gts-*` 变量，可以继续微调。
+
+![色系](screenshots/palettes.png)
+
 ## 在线体验
 
 打开 **[在线 Playground](https://shihaogit2004.github.io/GorgeousThemeSwitch/)**，无需安装。可以直接调整尺寸、速度、自动折叠、文字、配色、页面主题同步和持久化，并复制生成的代码片段。
@@ -310,6 +316,7 @@ new GorgeousThemeSwitch('#theme', {
 
 打开[在线 Playground](https://shihaogit2004.github.io/GorgeousThemeSwitch/)，或直接打开仓库根目录的 `index.html` 运行完整演示页（截图：[白天整页](screenshots/day-page.png) / [夜间整页](screenshots/night-page.png)）。
 
+
 真实页面示例：
 
 ```bash
@@ -359,7 +366,7 @@ examples/                 # React / Vue 真实页面示例
 ```
 
 演示页直接打开 `index.html` 即可（file:// 也能运行）；也可以 `npx serve .`。
-支持 Query 参数：`?theme=night`、`?autofold=1`、`?persist=1`。
+支持 Query 参数：`?theme=night`、`?autofold=1`、`?persist=1`、`?palette=klein`（也支持 `hermes`、`morandi`、`sage`、`cyber`、`midnight`、`ember`）。
 
 ## 可访问性
 

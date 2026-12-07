@@ -62,6 +62,106 @@
 
   const palettes = {
     classic: {},
+    klein: {
+      daySky: '#002FA7',
+      nightSky: '#050A2B',
+      sun: '#F6C945',
+      moon: '#E6E9F5',
+      crater: '#9AA5C8',
+      star: '#FFFFFF',
+      cloud: '#FFFFFF',
+      cloudSoft: 'rgba(255, 255, 255, 0.55)',
+      glow: '#FFFFFF',
+      sunHighlight: '#FFF2B8',
+      sunShade: '#5A4000',
+      moonHighlight: '#FFFFFF',
+      moonShade: '#8B9BC9',
+      sunShadow: 'rgba(0, 5, 40, 0.72)',
+      moonShadow: 'rgba(10, 15, 50, 0.60)',
+      shadow: 'rgba(0, 10, 60, 0.50)',
+      rimLine: 'rgba(255, 255, 255, 0.26)',
+      focus: '#5B8CFF',
+    },
+    hermes: {
+      daySky: '#F37021',
+      nightSky: '#2A160E',
+      sun: '#FFD36E',
+      moon: '#F2DED1',
+      crater: '#C49A85',
+      star: '#FFF6E8',
+      cloud: '#FFF6EC',
+      cloudSoft: 'rgba(255, 246, 236, 0.52)',
+      glow: '#FFF6E8',
+      sunHighlight: '#FFF0C8',
+      sunShade: '#6B3A00',
+      moonHighlight: '#FFF8F2',
+      moonShade: '#C08B63',
+      sunShadow: 'rgba(70, 20, 0, 0.60)',
+      moonShadow: 'rgba(50, 20, 10, 0.55)',
+      shadow: 'rgba(60, 20, 0, 0.45)',
+      rimLine: 'rgba(255, 230, 200, 0.30)',
+      focus: '#8A4100',
+    },
+    morandi: {
+      daySky: '#93A1A1',
+      nightSky: '#3C4242',
+      sun: '#D9C3A5',
+      moon: '#D9D4CB',
+      crater: '#ABA39A',
+      star: '#F7F2E9',
+      cloud: '#EFEAE2',
+      cloudSoft: 'rgba(239, 234, 226, 0.55)',
+      glow: '#F7F2E9',
+      sunHighlight: '#F0E3D0',
+      sunShade: '#86705C',
+      moonHighlight: '#F4F0E9',
+      moonShade: '#A79C8E',
+      sunShadow: 'rgba(60, 50, 40, 0.50)',
+      moonShadow: 'rgba(50, 45, 40, 0.50)',
+      shadow: 'rgba(45, 40, 35, 0.40)',
+      rimLine: 'rgba(255, 255, 255, 0.24)',
+      focus: '#6F6458',
+    },
+    sage: {
+      daySky: '#9CAF88',
+      nightSky: '#2F3A2F',
+      sun: '#E8D5A3',
+      moon: '#DDE6D5',
+      crater: '#A9BBA0',
+      star: '#F8FBF3',
+      cloud: '#F3F6EC',
+      cloudSoft: 'rgba(243, 246, 236, 0.55)',
+      glow: '#F8FBF3',
+      sunHighlight: '#F7EDC7',
+      sunShade: '#6A5830',
+      moonHighlight: '#F7FAF1',
+      moonShade: '#A8BE9A',
+      sunShadow: 'rgba(30, 40, 25, 0.55)',
+      moonShadow: 'rgba(35, 50, 35, 0.50)',
+      shadow: 'rgba(25, 35, 25, 0.40)',
+      rimLine: 'rgba(255, 255, 255, 0.26)',
+      focus: '#5C704F',
+    },
+    cyber: {
+      daySky: '#00C2FF',
+      nightSky: '#08051F',
+      sun: '#FF2E9A',
+      moon: '#C9A7FF',
+      crater: '#7A5CFF',
+      star: '#9DFFF9',
+      cloud: '#E8FDFF',
+      cloudSoft: 'rgba(125, 249, 255, 0.45)',
+      glow: '#7DF9FF',
+      sunHighlight: '#FFD1EC',
+      sunShade: '#5A0030',
+      moonHighlight: '#F1E8FF',
+      moonShade: '#FF4FD8',
+      sunShadow: 'rgba(255, 0, 140, 0.50)',
+      moonShadow: 'rgba(120, 0, 255, 0.55)',
+      shadow: 'rgba(0, 20, 80, 0.50)',
+      rimLine: 'rgba(125, 249, 255, 0.38)',
+      focus: '#00D5E8',
+    },
     midnight: {
       daySky: '#3c6e9f',
       nightSky: '#0b1020',
@@ -98,8 +198,12 @@
     },
   };
 
+  const requestedPalette = params.get('palette');
+  const initialPalette =
+    requestedPalette && palettes[requestedPalette] ? requestedPalette : 'classic';
+
   let mini = null;
-  let palette = 'classic';
+  let palette = initialPalette;
 
   const hero = new GorgeousThemeSwitch(heroHost, {
     size: initialSize,
@@ -298,7 +402,7 @@
   widthQueries.mobile.addEventListener?.('change', applyResponsiveSize);
   widthQueries.tablet.addEventListener?.('change', applyResponsiveSize);
 
-  applyPalette('classic');
+  applyPalette(initialPalette);
   updateHint();
   updateSnippet();
 })();
