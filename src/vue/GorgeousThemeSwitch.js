@@ -34,6 +34,7 @@ const OPTION_KEYS = [
   'labelWeight',
   'labelColor',
   'colors',
+  'palette',
   'id',
   'ariaLabel',
   'syncDocument',
@@ -69,6 +70,7 @@ const commonProps = {
   labelWeight: { type: [Number, String], default: undefined },
   labelColor: { type: String, default: undefined },
   colors: { type: Object, default: undefined },
+  palette: { type: String, default: undefined },
   id: { type: String, default: undefined },
   ariaLabel: { type: String, default: undefined },
   syncDocument: { type: Boolean, default: false },
@@ -189,6 +191,7 @@ export const GorgeousThemeSwitch = defineComponent({
       void props.labelWeight;
       void props.labelColor;
       void props.colors;
+      void props.palette;
       void props.id;
       void props.ariaLabel;
       void props.syncDocument;
@@ -236,7 +239,9 @@ export const GorgeousThemeSwitch = defineComponent({
       setSize: (value) => core?.setSize(value),
       setSpeed: (value) => core?.setSpeed(value),
       setAutoFold: (value, delay) => core?.setAutoFold(value, delay),
+      setDisabled: (value) => core?.setDisabled(value),
       setColors: (value) => core?.setColors(value),
+      setPalette: (value) => core?.setPalette(value),
       setOptions: (value) => core?.setOptions(value),
     });
 

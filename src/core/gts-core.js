@@ -4,6 +4,9 @@
    ========================================================================== */
 
 import { SCENE_TEMPLATE } from './scene.js';
+import { COLOR_PRESETS, PALETTE_GROUPS, PALETTE_IDS } from './palettes.js';
+
+export { COLOR_PRESETS, PALETTE_GROUPS, PALETTE_IDS };
 
 const EASE_IN_OUT = 'cubic-bezier(0.455, 0.03, 0.515, 0.955)';
 const EASE_OUT = 'cubic-bezier(0.25, 0.46, 0.45, 0.94)';
@@ -70,6 +73,7 @@ const DEFAULTS = {
   followSystem: false,
 
   colors: undefined,
+  palette: undefined,
   className: '',
   style: undefined,
   id: '',
@@ -382,6 +386,10 @@ export class GorgeousThemeSwitch {
     return this;
   }
 
+  setPalette(palette) {
+    return this.setOptions({ palette });
+  }
+
   setOptions(next = {}) {
     const previous = this.options;
     const merged = normalizeOptions({ ...previous, ...next });
@@ -540,8 +548,11 @@ export class GorgeousThemeSwitch {
   _applyColors() {
     this._colorKeys.forEach((key) => this.el.style.removeProperty(key));
     this._colorKeys.clear();
-    const colors = this.options.colors;
-    if (!colors) return;
+
+    const preset = COLOR_PRESETS[this.options.palette]?.colors;
+    const colors = { ...(preset || {}), ...(this.options.colors || {}) };
+    if (!Object.keys(colors).length) return;
+
     Object.entries(colors).forEach(([key, value]) => {
       const cssVar = COLOR_VARS[key];
       if (!cssVar || value == null) return;
@@ -960,6 +971,7 @@ const ELEMENT_DEFAULTS = {
   initialTheme: undefined,
   defaultChecked: undefined,
   colors: undefined,
+  palette: undefined,
 };
 
 function readElementOptions(element) {
@@ -999,6 +1011,7 @@ function readElementOptions(element) {
   if (bool('meta-theme-color')) options.metaThemeColor = true;
   if (str('initial-theme') != null) options.initialTheme = str('initial-theme');
   if (str('theme') != null) options.initialTheme = str('theme');
+  if (str('palette') != null) options.palette = str('palette');
   if (str('colors') != null) {
     try {
       options.colors = JSON.parse(str('colors'));
@@ -1041,6 +1054,7 @@ export function defineGorgeousThemeSwitch(tag = 'gorgeous-theme-switch') {
         'meta-theme-color',
         'initial-theme',
         'theme',
+        'palette',
         'colors',
       ];
     }
@@ -1100,6 +1114,10 @@ export function defineGorgeousThemeSwitch(tag = 'gorgeous-theme-switch') {
 
     setSize(value) {
       this._instance?.setSize(value);
+    }
+
+    setPalette(value) {
+      this._instance?.setPalette(value);
     }
 
     setSpeed(value) {

@@ -43,6 +43,386 @@ var import_react = __toESM(require("react"), 1);
 // src/core/scene.js
 var SCENE_TEMPLATE = '<span class="gts__viewport">\n      <span class="gts__frame">\n        <svg class="gts__art" viewBox="0 0 100 40" aria-hidden="true" focusable="false">\n          <defs>\n            <linearGradient id="__UID__sun-gloss" x1="0" y1="0" x2="1" y2="1">\n              <stop offset="0" stop-color="#ffffff" stop-opacity=".435" />\n              <stop offset="1" stop-color="#ffffff" stop-opacity="0" />\n            </linearGradient>\n            <linearGradient id="__UID__sun-rim" x1="0" y1="0" x2="1" y2="1">\n              <stop class="gts__sun-stop-hi" offset="0" stop-opacity="1" />\n              <stop class="gts__sun-stop-hi" offset=".22" stop-opacity=".9" />\n              <stop class="gts__sun-stop-hi" offset=".42" stop-opacity="0" />\n              <stop class="gts__sun-stop-shade" offset=".62" stop-opacity="0" />\n              <stop class="gts__sun-stop-shade" offset=".8" stop-opacity=".55" />\n              <stop class="gts__sun-stop-shade" offset="1" stop-opacity=".95" />\n            </linearGradient>\n            <linearGradient id="__UID__moon-rim" x1="0" y1="0" x2="1" y2="1">\n              <stop class="gts__moon-stop-hi" offset="0" stop-opacity=".85" />\n              <stop class="gts__moon-stop-hi" offset=".2" stop-opacity=".28" />\n              <stop class="gts__moon-stop-hi" offset=".45" stop-opacity="0" />\n              <stop class="gts__moon-stop-shade" offset=".65" stop-opacity="0" />\n              <stop class="gts__moon-stop-shade" offset=".84" stop-opacity=".2" />\n              <stop class="gts__moon-stop-shade" offset="1" stop-opacity=".55" />\n            </linearGradient>\n            <clipPath id="__UID__sun-clip">\n              <circle cx="16.5" cy="20" r="16.5" />\n            </clipPath>\n            <filter id="__UID__rim-blur" x="-50%" y="-50%" width="200%" height="200%">\n              <feGaussianBlur stdDeviation=".5" />\n            </filter>\n            <filter id="__UID__sun-shadow" x="-60%" y="-60%" width="220%" height="220%">\n              <feDropShadow class="gts__sun-shadow-stop" dx="1.2" dy="1.5" stdDeviation="3.2" flood-opacity=".62" />\n            </filter>\n            <filter id="__UID__moon-shadow" x="-60%" y="-60%" width="220%" height="220%">\n              <feDropShadow class="gts__moon-shadow-stop" dx="1.2" dy="1.5" stdDeviation="2.5" flood-opacity=".5" />\n            </filter>\n            <path id="__UID__star" class="gts__star-shape" d="M100,50 C72.38589,50 50,72.38589 50,100 C50,72.38589 27.61411,50 0,50 C27.61411,50 50,27.61411 50,0 C50,27.61411 72.38589,50 100,50 z" />\n          </defs>\n\n          <g class="gts__stars" data-stars>\n            <g class="gts__star" style="transform-origin:14px 29px"><use href="#__UID__star" transform="translate(11.5 26.5) scale(.05)" /></g>\n            <g class="gts__star" data-star="3" style="transform-origin:27.135px 29px"><use href="#__UID__star" transform="translate(24.635 26.5) scale(.05)" /></g>\n            <g class="gts__star" data-star="5" style="transform-origin:47px 32px"><use href="#__UID__star" transform="translate(44.5 29.5) scale(.05)" /></g>\n            <g class="gts__star" data-star="1" style="transform-origin:24.135px 9px"><use href="#__UID__star" transform="translate(20.635 5.5) scale(.07)" /></g>\n            <g class="gts__star" data-star="2" style="transform-origin:52px 13.5px"><use href="#__UID__star" transform="translate(48.5 10) scale(.07)" /></g>\n            <g class="gts__star" style="transform-origin:33.815px 14px"><use href="#__UID__star" transform="translate(32.315 12.5) scale(.03)" /></g>\n            <g class="gts__star" style="transform-origin:25.135px 19.5px"><use href="#__UID__star" transform="translate(23.635 18) scale(.03)" /></g>\n            <g class="gts__star" style="transform-origin:35.499px 25.5px"><use href="#__UID__star" transform="translate(33.999 24) scale(.03)" /></g>\n            <g class="gts__star" style="transform-origin:48.5px 24px"><use href="#__UID__star" transform="translate(47 22.5) scale(.03)" /></g>\n            <g class="gts__star" style="transform-origin:40.981px 9.497px"><use href="#__UID__star" transform="translate(39.481 7.997) scale(.03)" /></g>\n            <g class="gts__star" data-star="4" style="transform-origin:11.5px 12.5px"><use href="#__UID__star" transform="translate(10 11) scale(.03)" /></g>\n          </g>\n\n          <g class="gts__cloud" data-cloud="1">\n            <svg x="2" y="2" width="101" height="47" viewBox="154.99571 288.94564 371.80959 176.73615" preserveAspectRatio="xMidYMid slice" overflow="hidden">\n              <path d="M158.99223,453.55724 C169.78284,423.31232 203.15378,392.41965 241.59875,404.12313 261.99875,383.72313 299.3,391.57463 305.3,392.77701 330.15525,362.39707 353.16314,370.00505 368.58869,378.91567 370.80287,377.8725 376.53823,377.01298 381.06677,376.82559 387.43795,354.90123 410.63981,354.27147 420.4351,355.75324 432.85079,341.48144 440.27525,342.83843 451.87985,342.32945 457.75133,307.27233 472.82215,288.94564 509.06064,292.16184 512.31051,292.45027 525.93938,292.61638 525.93938,292.61638 525.90428,295.34879 526.73875,460.86787 526.8053,465.68179 L154.99571,465.6552 z" class="gts__cloud-soft" />\n            </svg>\n          </g>\n          <g class="gts__cloud" data-cloud="2">\n            <svg x="2" y="8" width="100" height="40" viewBox="154.99571 288.94564 371.80959 176.73615" preserveAspectRatio="xMidYMid slice" overflow="hidden">\n              <path d="M158.99223,453.55724 C169.78284,423.31232 203.15378,392.41965 241.59875,404.12313 261.99875,383.72313 299.3,391.57463 305.3,392.77701 337.22357,353.75764 390.50003,373.43798 398.90003,384.97667 412.50003,378.21261 430.04088,381.41688 430.04088,381.41688 436.82018,362.13027 456.18064,352.96024 465.00342,351.59457 460.57167,304.02021 510.55723,292.35177 521.33687,292.25901 530.92623,292.1765 525.93938,292.61638 525.93938,292.61638 525.90428,295.34879 526.73875,460.86787 526.8053,465.68179 L154.99571,465.6552 z" class="gts__cloud-solid" />\n            </svg>\n          </g>\n\n          <circle class="gts__glow gts__glow-1" data-glow="1" cx="39.5" cy="20" r="39.5" />\n          <circle class="gts__glow gts__glow-2" data-glow="2" cx="33.5" cy="20" r="33.5" />\n          <circle class="gts__glow gts__glow-3" data-glow="3" cx="27.5" cy="20" r="27.5" />\n\n          <g class="gts__thumb" data-thumb>\n            <g class="gts__sun" data-sun>\n              <g filter="url(#__UID__sun-shadow)">\n                <g clip-path="url(#__UID__sun-clip)">\n                  <circle class="gts__sun-base" cx="16.5" cy="20" r="16.5" />\n                  <circle class="gts__sun-rim" cx="16.5" cy="20" r="15.1" fill="none" stroke="url(#__UID__sun-rim)" stroke-width="3.4" filter="url(#__UID__rim-blur)" />\n                  <ellipse class="gts__gloss" data-gloss cx="16.5" cy="20" rx="16.5" ry="16.5" fill="url(#__UID__sun-gloss)" />\n\n                  <g class="gts__moon" data-moon>\n                    <g filter="url(#__UID__moon-shadow)">\n                      <circle class="gts__moon-base" cx="16.5" cy="20" r="16.5" />\n                      <circle cx="10" cy="23.5" r="5" class="gts__crater" />\n                      <circle cx="15" cy="11.5" r="3" class="gts__crater" />\n                      <circle cx="23.5" cy="25" r="3.5" class="gts__crater" />\n                      <circle class="gts__moon-rim" cx="16.5" cy="20" r="15.2" fill="none" stroke="url(#__UID__moon-rim)" stroke-width="2.6" filter="url(#__UID__rim-blur)" />\n                    </g>\n                  </g>\n                </g>\n              </g>\n            </g>\n          </g>\n        </svg>\n        <span class="gts__rim" aria-hidden="true"></span>\n      </span>\n    </span>';
 
+// src/core/palettes.js
+var COLOR_PRESETS = {
+  classic: {
+    label: "Classic",
+    labelZh: "\u7ECF\u5178",
+    group: "classic",
+    colors: {
+      daySky: "#4685c0",
+      nightSky: "#171e33",
+      sun: "#f3c62b",
+      moon: "#c4c9d4",
+      crater: "#9a9fb2",
+      star: "#ffffff",
+      cloud: "#ffffff",
+      cloudSoft: "rgba(255, 255, 255, 0.533)",
+      glow: "#ffffff",
+      sunHighlight: "#fff5ce",
+      sunShade: "#4d3a00",
+      moonHighlight: "#ffffff",
+      moonShade: "#c9ae6a",
+      sunShadow: "rgba(19, 27, 38, 0.62)",
+      moonShadow: "rgba(42, 47, 58, 0.50)",
+      shadow: "rgba(16, 26, 43, 0.55)",
+      rimLine: "rgba(92, 97, 112, 0.32)",
+      focus: "#8a6c00"
+    }
+  },
+  tiffany: {
+    label: "Tiffany Blue",
+    labelZh: "\u8482\u8299\u5C3C\u84DD",
+    group: "classic",
+    colors: {
+      daySky: "#0abab5",
+      nightSky: "#073b3a",
+      sun: "#f4e1b5",
+      moon: "#ddf3ee",
+      crater: "#9ccbc3",
+      star: "#f7fffd",
+      cloud: "#f4fffc",
+      cloudSoft: "rgba(244, 255, 252, 0.55)",
+      glow: "#f7fffd",
+      sunHighlight: "#fff8e1",
+      sunShade: "#6a5218",
+      moonHighlight: "#ffffff",
+      moonShade: "#8fbfb7",
+      sunShadow: "rgba(0, 40, 40, 0.55)",
+      moonShadow: "rgba(0, 40, 40, 0.50)",
+      shadow: "rgba(0, 60, 60, 0.40)",
+      rimLine: "rgba(255, 255, 255, 0.30)",
+      focus: "#007c78"
+    }
+  },
+  bordeaux: {
+    label: "Bordeaux",
+    labelZh: "\u6CE2\u5C14\u591A\u7EA2",
+    group: "classic",
+    colors: {
+      daySky: "#6d071a",
+      nightSky: "#24040b",
+      sun: "#e8c77a",
+      moon: "#f0d9d1",
+      crater: "#c08f86",
+      star: "#fff1ea",
+      cloud: "#f7e9e2",
+      cloudSoft: "rgba(247, 233, 226, 0.52)",
+      glow: "#fff1ea",
+      sunHighlight: "#f7e4b0",
+      sunShade: "#6b4a00",
+      moonHighlight: "#fff8f4",
+      moonShade: "#c08a6b",
+      sunShadow: "rgba(30, 0, 8, 0.70)",
+      moonShadow: "rgba(30, 0, 8, 0.55)",
+      shadow: "rgba(40, 0, 10, 0.50)",
+      rimLine: "rgba(255, 230, 220, 0.25)",
+      focus: "#a33a4a"
+    }
+  },
+  navy: {
+    label: "Navy",
+    labelZh: "\u6D77\u519B\u84DD",
+    group: "classic",
+    colors: {
+      daySky: "#001f3f",
+      nightSky: "#020c1b",
+      sun: "#f2c14e",
+      moon: "#e6e8ef",
+      crater: "#9ba7c4",
+      star: "#ffffff",
+      cloud: "#f5f7fa",
+      cloudSoft: "rgba(245, 247, 250, 0.50)",
+      glow: "#ffffff",
+      sunHighlight: "#fff1c2",
+      sunShade: "#574300",
+      moonHighlight: "#ffffff",
+      moonShade: "#8c9ab8",
+      sunShadow: "rgba(0, 10, 30, 0.72)",
+      moonShadow: "rgba(0, 10, 30, 0.55)",
+      shadow: "rgba(0, 10, 30, 0.50)",
+      rimLine: "rgba(255, 255, 255, 0.20)",
+      focus: "#4b6a8a"
+    }
+  },
+  forest: {
+    label: "Forest",
+    labelZh: "\u68EE\u6797\u7EFF",
+    group: "classic",
+    colors: {
+      daySky: "#014421",
+      nightSky: "#0b1a12",
+      sun: "#e6c77a",
+      moon: "#dde6da",
+      crater: "#a3b5a0",
+      star: "#f7fff4",
+      cloud: "#f2f7f0",
+      cloudSoft: "rgba(242, 247, 240, 0.50)",
+      glow: "#f7fff4",
+      sunHighlight: "#f8ebc4",
+      sunShade: "#5e4a18",
+      moonHighlight: "#ffffff",
+      moonShade: "#8fa98a",
+      sunShadow: "rgba(0, 20, 10, 0.65)",
+      moonShadow: "rgba(0, 20, 10, 0.50)",
+      shadow: "rgba(0, 30, 15, 0.45)",
+      rimLine: "rgba(255, 255, 255, 0.22)",
+      focus: "#4c7a5a"
+    }
+  },
+  champagne: {
+    label: "Champagne",
+    labelZh: "\u9999\u69DF\u91D1",
+    group: "classic",
+    colors: {
+      daySky: "#d8c6a4",
+      nightSky: "#2b241b",
+      sun: "#c9a24a",
+      moon: "#f4e8d0",
+      crater: "#c7b08c",
+      star: "#fff8e6",
+      cloud: "#fff9ed",
+      cloudSoft: "rgba(255, 249, 237, 0.55)",
+      glow: "#fff8e6",
+      sunHighlight: "#f4e3b2",
+      sunShade: "#5a3f00",
+      moonHighlight: "#fffdf7",
+      moonShade: "#c2a676",
+      sunShadow: "rgba(50, 35, 10, 0.50)",
+      moonShadow: "rgba(50, 35, 10, 0.50)",
+      shadow: "rgba(50, 35, 10, 0.40)",
+      rimLine: "rgba(255, 255, 255, 0.35)",
+      focus: "#8a6a1e"
+    }
+  },
+  bauhaus: {
+    label: "Bauhaus",
+    labelZh: "\u5305\u8C6A\u65AF",
+    group: "classic",
+    colors: {
+      daySky: "#e63946",
+      nightSky: "#1d3557",
+      sun: "#f4d35e",
+      moon: "#f1faee",
+      crater: "#a8dadc",
+      star: "#f4d35e",
+      cloud: "#f7f3e8",
+      cloudSoft: "rgba(247, 243, 232, 0.55)",
+      glow: "#f1faee",
+      sunHighlight: "#fff3b0",
+      sunShade: "#7a1f1f",
+      moonHighlight: "#ffffff",
+      moonShade: "#a8dadc",
+      sunShadow: "rgba(80, 0, 0, 0.55)",
+      moonShadow: "rgba(10, 30, 60, 0.55)",
+      shadow: "rgba(30, 20, 50, 0.45)",
+      rimLine: "rgba(255, 255, 255, 0.30)",
+      focus: "#1d3557"
+    }
+  },
+  monochrome: {
+    label: "Monochrome",
+    labelZh: "\u9ED1\u767D",
+    group: "classic",
+    colors: {
+      daySky: "#dadada",
+      nightSky: "#111111",
+      sun: "#1a1a1a",
+      moon: "#f5f5f5",
+      crater: "#bdbdbd",
+      star: "#ffffff",
+      cloud: "#fafafa",
+      cloudSoft: "rgba(250, 250, 250, 0.60)",
+      glow: "#ffffff",
+      sunHighlight: "#555555",
+      sunShade: "#000000",
+      moonHighlight: "#ffffff",
+      moonShade: "#999999",
+      sunShadow: "rgba(0, 0, 0, 0.55)",
+      moonShadow: "rgba(0, 0, 0, 0.45)",
+      shadow: "rgba(0, 0, 0, 0.35)",
+      rimLine: "rgba(0, 0, 0, 0.18)",
+      focus: "#000000"
+    }
+  },
+  klein: {
+    label: "Klein Blue",
+    labelZh: "\u514B\u83B1\u56E0\u84DD",
+    group: "signature",
+    colors: {
+      daySky: "#002fa7",
+      nightSky: "#050a2b",
+      sun: "#f6c945",
+      moon: "#e6e9f5",
+      crater: "#9aa5c8",
+      star: "#ffffff",
+      cloud: "#ffffff",
+      cloudSoft: "rgba(255, 255, 255, 0.55)",
+      glow: "#ffffff",
+      sunHighlight: "#fff2b8",
+      sunShade: "#5a4000",
+      moonHighlight: "#ffffff",
+      moonShade: "#8b9bc9",
+      sunShadow: "rgba(0, 5, 40, 0.72)",
+      moonShadow: "rgba(10, 15, 50, 0.60)",
+      shadow: "rgba(0, 10, 60, 0.50)",
+      rimLine: "rgba(255, 255, 255, 0.26)",
+      focus: "#5b8cff"
+    }
+  },
+  hermes: {
+    label: "Herm\xE8s Orange",
+    labelZh: "\u7231\u9A6C\u4ED5\u6A59",
+    group: "signature",
+    colors: {
+      daySky: "#f37021",
+      nightSky: "#2a160e",
+      sun: "#ffd36e",
+      moon: "#f2ded1",
+      crater: "#c49a85",
+      star: "#fff6e8",
+      cloud: "#fff6ec",
+      cloudSoft: "rgba(255, 246, 236, 0.52)",
+      glow: "#fff6e8",
+      sunHighlight: "#fff0c8",
+      sunShade: "#6b3a00",
+      moonHighlight: "#fff8f2",
+      moonShade: "#c08b63",
+      sunShadow: "rgba(70, 20, 0, 0.60)",
+      moonShadow: "rgba(50, 20, 10, 0.55)",
+      shadow: "rgba(60, 20, 0, 0.45)",
+      rimLine: "rgba(255, 230, 200, 0.30)",
+      focus: "#8a4100"
+    }
+  },
+  morandi: {
+    label: "Morandi",
+    labelZh: "\u83AB\u5170\u8FEA",
+    group: "signature",
+    colors: {
+      daySky: "#93a1a1",
+      nightSky: "#3c4242",
+      sun: "#d9c3a5",
+      moon: "#d9d4cb",
+      crater: "#aba39a",
+      star: "#f7f2e9",
+      cloud: "#efeae2",
+      cloudSoft: "rgba(239, 234, 226, 0.55)",
+      glow: "#f7f2e9",
+      sunHighlight: "#f0e3d0",
+      sunShade: "#86705c",
+      moonHighlight: "#f4f0e9",
+      moonShade: "#a79c8e",
+      sunShadow: "rgba(60, 50, 40, 0.50)",
+      moonShadow: "rgba(50, 45, 40, 0.50)",
+      shadow: "rgba(45, 40, 35, 0.40)",
+      rimLine: "rgba(255, 255, 255, 0.24)",
+      focus: "#6f6458"
+    }
+  },
+  sage: {
+    label: "Sage",
+    labelZh: "\u9F20\u5C3E\u8349",
+    group: "signature",
+    colors: {
+      daySky: "#9caf88",
+      nightSky: "#2f3a2f",
+      sun: "#e8d5a3",
+      moon: "#dde6d5",
+      crater: "#a9bba0",
+      star: "#f8fbf3",
+      cloud: "#f3f6ec",
+      cloudSoft: "rgba(243, 246, 236, 0.55)",
+      glow: "#f8fbf3",
+      sunHighlight: "#f7edc7",
+      sunShade: "#6a5830",
+      moonHighlight: "#f7faf1",
+      moonShade: "#a8be9a",
+      sunShadow: "rgba(30, 40, 25, 0.55)",
+      moonShadow: "rgba(35, 50, 35, 0.50)",
+      shadow: "rgba(25, 35, 25, 0.40)",
+      rimLine: "rgba(255, 255, 255, 0.26)",
+      focus: "#5c704f"
+    }
+  },
+  cyber: {
+    label: "Cyber",
+    labelZh: "\u8D5B\u535A",
+    group: "signature",
+    colors: {
+      daySky: "#00c2ff",
+      nightSky: "#08051f",
+      sun: "#ff2e9a",
+      moon: "#c9a7ff",
+      crater: "#7a5cff",
+      star: "#9dfff9",
+      cloud: "#e8fdff",
+      cloudSoft: "rgba(125, 249, 255, 0.45)",
+      glow: "#7df9ff",
+      sunHighlight: "#ffd1ec",
+      sunShade: "#5a0030",
+      moonHighlight: "#f1e8ff",
+      moonShade: "#ff4fd8",
+      sunShadow: "rgba(255, 0, 140, 0.50)",
+      moonShadow: "rgba(120, 0, 255, 0.55)",
+      shadow: "rgba(0, 20, 80, 0.50)",
+      rimLine: "rgba(125, 249, 255, 0.38)",
+      focus: "#00d5e8"
+    }
+  },
+  midnight: {
+    label: "Midnight",
+    labelZh: "\u5348\u591C",
+    group: "mood",
+    colors: {
+      daySky: "#3c6e9f",
+      nightSky: "#0b1020",
+      sun: "#f6c945",
+      moon: "#dde4f2",
+      crater: "#a9b1c7",
+      star: "#ffffff",
+      cloud: "#ffffff",
+      cloudSoft: "rgba(255, 255, 255, 0.533)",
+      glow: "#ffffff",
+      sunHighlight: "#fff4cc",
+      sunShade: "#3a2a00",
+      moonHighlight: "#ffffff",
+      moonShade: "#c9b17a",
+      sunShadow: "rgba(6, 10, 20, 0.72)",
+      moonShadow: "rgba(20, 25, 40, 0.55)",
+      shadow: "rgba(0, 0, 0, 0.55)",
+      rimLine: "rgba(255, 255, 255, 0.20)",
+      focus: "#6f8fd1"
+    }
+  },
+  ember: {
+    label: "Ember",
+    labelZh: "\u4F59\u70EC",
+    group: "mood",
+    colors: {
+      daySky: "#b9684a",
+      nightSky: "#221622",
+      sun: "#ffd36b",
+      moon: "#f0d9cf",
+      crater: "#b98f83",
+      star: "#fff7f0",
+      cloud: "#fff7f0",
+      cloudSoft: "rgba(255, 247, 240, 0.533)",
+      glow: "#fff7f0",
+      sunHighlight: "#fff0c8",
+      sunShade: "#3b2400",
+      moonHighlight: "#ffffff",
+      moonShade: "#d1a88a",
+      sunShadow: "rgba(40, 15, 10, 0.65)",
+      moonShadow: "rgba(40, 25, 30, 0.55)",
+      shadow: "rgba(30, 10, 10, 0.50)",
+      rimLine: "rgba(255, 230, 210, 0.25)",
+      focus: "#a0522d"
+    }
+  }
+};
+var PALETTE_IDS = Object.keys(COLOR_PRESETS);
+
 // src/core/gts-core.js
 var EASE_IN_OUT = "cubic-bezier(0.455, 0.03, 0.515, 0.955)";
 var EASE_OUT = "cubic-bezier(0.25, 0.46, 0.45, 0.94)";
@@ -101,6 +481,7 @@ var DEFAULTS = {
   system: false,
   followSystem: false,
   colors: void 0,
+  palette: void 0,
   className: "",
   style: void 0,
   id: "",
@@ -345,6 +726,9 @@ var _GorgeousThemeSwitch = class _GorgeousThemeSwitch {
     this._applyColors();
     return this;
   }
+  setPalette(palette) {
+    return this.setOptions({ palette });
+  }
   setOptions(next = {}) {
     const previous = this.options;
     const merged = normalizeOptions({ ...previous, ...next });
@@ -472,10 +856,12 @@ var _GorgeousThemeSwitch = class _GorgeousThemeSwitch {
     }
   }
   _applyColors() {
+    var _a;
     this._colorKeys.forEach((key) => this.el.style.removeProperty(key));
     this._colorKeys.clear();
-    const colors = this.options.colors;
-    if (!colors) return;
+    const preset = (_a = COLOR_PRESETS[this.options.palette]) == null ? void 0 : _a.colors;
+    const colors = { ...preset || {}, ...this.options.colors || {} };
+    if (!Object.keys(colors).length) return;
     Object.entries(colors).forEach(([key, value]) => {
       const cssVar = COLOR_VARS[key];
       if (!cssVar || value == null) return;
@@ -851,6 +1237,7 @@ function readElementOptions(element) {
   if (bool("meta-theme-color")) options.metaThemeColor = true;
   if (str("initial-theme") != null) options.initialTheme = str("initial-theme");
   if (str("theme") != null) options.initialTheme = str("theme");
+  if (str("palette") != null) options.palette = str("palette");
   if (str("colors") != null) {
     try {
       options.colors = JSON.parse(str("colors"));
@@ -890,6 +1277,7 @@ function defineGorgeousThemeSwitch(tag = "gorgeous-theme-switch") {
         "meta-theme-color",
         "initial-theme",
         "theme",
+        "palette",
         "colors"
       ];
     }
@@ -945,6 +1333,10 @@ function defineGorgeousThemeSwitch(tag = "gorgeous-theme-switch") {
       var _a;
       (_a = this._instance) == null ? void 0 : _a.setSize(value);
     }
+    setPalette(value) {
+      var _a;
+      (_a = this._instance) == null ? void 0 : _a.setPalette(value);
+    }
     setSpeed(value) {
       var _a;
       (_a = this._instance) == null ? void 0 : _a.setSpeed(value);
@@ -973,6 +1365,7 @@ var OPTION_KEYS = [
   "labelWeight",
   "labelColor",
   "colors",
+  "palette",
   "className",
   "style",
   "id",
@@ -1101,6 +1494,10 @@ var GorgeousThemeSwitch2 = (0, import_react.forwardRef)(function GorgeousThemeSw
       setColors: (colors) => {
         var _a;
         return (_a = instanceRef.current) == null ? void 0 : _a.setColors(colors);
+      },
+      setPalette: (palette) => {
+        var _a;
+        return (_a = instanceRef.current) == null ? void 0 : _a.setPalette(palette);
       },
       setOptions: (options) => {
         var _a;

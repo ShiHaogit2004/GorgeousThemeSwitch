@@ -9,6 +9,8 @@
   if (typeof window.GorgeousThemeSwitch !== 'function') return;
 
   const GorgeousThemeSwitch = window.GorgeousThemeSwitch;
+  const COLOR_PRESETS = GorgeousThemeSwitch.COLOR_PRESETS || {};
+  const PALETTE_GROUPS = GorgeousThemeSwitch.PALETTE_GROUPS || {};
   const params = new URLSearchParams(window.location.search);
   const storeKey = 'gts-demo';
   const persistFlagKey = 'gts-demo-persist';
@@ -60,147 +62,9 @@
   const snippet = document.getElementById('snippet');
   const copyButton = document.getElementById('copy-code');
 
-  const palettes = {
-    classic: {},
-    klein: {
-      daySky: '#002FA7',
-      nightSky: '#050A2B',
-      sun: '#F6C945',
-      moon: '#E6E9F5',
-      crater: '#9AA5C8',
-      star: '#FFFFFF',
-      cloud: '#FFFFFF',
-      cloudSoft: 'rgba(255, 255, 255, 0.55)',
-      glow: '#FFFFFF',
-      sunHighlight: '#FFF2B8',
-      sunShade: '#5A4000',
-      moonHighlight: '#FFFFFF',
-      moonShade: '#8B9BC9',
-      sunShadow: 'rgba(0, 5, 40, 0.72)',
-      moonShadow: 'rgba(10, 15, 50, 0.60)',
-      shadow: 'rgba(0, 10, 60, 0.50)',
-      rimLine: 'rgba(255, 255, 255, 0.26)',
-      focus: '#5B8CFF',
-    },
-    hermes: {
-      daySky: '#F37021',
-      nightSky: '#2A160E',
-      sun: '#FFD36E',
-      moon: '#F2DED1',
-      crater: '#C49A85',
-      star: '#FFF6E8',
-      cloud: '#FFF6EC',
-      cloudSoft: 'rgba(255, 246, 236, 0.52)',
-      glow: '#FFF6E8',
-      sunHighlight: '#FFF0C8',
-      sunShade: '#6B3A00',
-      moonHighlight: '#FFF8F2',
-      moonShade: '#C08B63',
-      sunShadow: 'rgba(70, 20, 0, 0.60)',
-      moonShadow: 'rgba(50, 20, 10, 0.55)',
-      shadow: 'rgba(60, 20, 0, 0.45)',
-      rimLine: 'rgba(255, 230, 200, 0.30)',
-      focus: '#8A4100',
-    },
-    morandi: {
-      daySky: '#93A1A1',
-      nightSky: '#3C4242',
-      sun: '#D9C3A5',
-      moon: '#D9D4CB',
-      crater: '#ABA39A',
-      star: '#F7F2E9',
-      cloud: '#EFEAE2',
-      cloudSoft: 'rgba(239, 234, 226, 0.55)',
-      glow: '#F7F2E9',
-      sunHighlight: '#F0E3D0',
-      sunShade: '#86705C',
-      moonHighlight: '#F4F0E9',
-      moonShade: '#A79C8E',
-      sunShadow: 'rgba(60, 50, 40, 0.50)',
-      moonShadow: 'rgba(50, 45, 40, 0.50)',
-      shadow: 'rgba(45, 40, 35, 0.40)',
-      rimLine: 'rgba(255, 255, 255, 0.24)',
-      focus: '#6F6458',
-    },
-    sage: {
-      daySky: '#9CAF88',
-      nightSky: '#2F3A2F',
-      sun: '#E8D5A3',
-      moon: '#DDE6D5',
-      crater: '#A9BBA0',
-      star: '#F8FBF3',
-      cloud: '#F3F6EC',
-      cloudSoft: 'rgba(243, 246, 236, 0.55)',
-      glow: '#F8FBF3',
-      sunHighlight: '#F7EDC7',
-      sunShade: '#6A5830',
-      moonHighlight: '#F7FAF1',
-      moonShade: '#A8BE9A',
-      sunShadow: 'rgba(30, 40, 25, 0.55)',
-      moonShadow: 'rgba(35, 50, 35, 0.50)',
-      shadow: 'rgba(25, 35, 25, 0.40)',
-      rimLine: 'rgba(255, 255, 255, 0.26)',
-      focus: '#5C704F',
-    },
-    cyber: {
-      daySky: '#00C2FF',
-      nightSky: '#08051F',
-      sun: '#FF2E9A',
-      moon: '#C9A7FF',
-      crater: '#7A5CFF',
-      star: '#9DFFF9',
-      cloud: '#E8FDFF',
-      cloudSoft: 'rgba(125, 249, 255, 0.45)',
-      glow: '#7DF9FF',
-      sunHighlight: '#FFD1EC',
-      sunShade: '#5A0030',
-      moonHighlight: '#F1E8FF',
-      moonShade: '#FF4FD8',
-      sunShadow: 'rgba(255, 0, 140, 0.50)',
-      moonShadow: 'rgba(120, 0, 255, 0.55)',
-      shadow: 'rgba(0, 20, 80, 0.50)',
-      rimLine: 'rgba(125, 249, 255, 0.38)',
-      focus: '#00D5E8',
-    },
-    midnight: {
-      daySky: '#3c6e9f',
-      nightSky: '#0b1020',
-      sun: '#f6c945',
-      moon: '#dde4f2',
-      crater: '#a9b1c7',
-      cloud: '#ffffff',
-      star: '#ffffff',
-      glow: '#ffffff',
-      sunHighlight: '#fff4cc',
-      sunShade: '#3a2a00',
-      moonHighlight: '#ffffff',
-      moonShade: '#c9b17a',
-      sunShadow: 'rgba(6, 10, 20, 0.72)',
-      moonShadow: 'rgba(20, 25, 40, 0.55)',
-      shadow: 'rgba(0, 0, 0, 0.55)',
-    },
-    ember: {
-      daySky: '#b9684a',
-      nightSky: '#221622',
-      sun: '#ffd36b',
-      moon: '#f0d9cf',
-      crater: '#b98f83',
-      cloud: '#fff7f0',
-      star: '#fff7f0',
-      glow: '#fff7f0',
-      sunHighlight: '#fff0c8',
-      sunShade: '#3b2400',
-      moonHighlight: '#ffffff',
-      moonShade: '#d1a88a',
-      sunShadow: 'rgba(40, 15, 10, 0.65)',
-      moonShadow: 'rgba(40, 25, 30, 0.55)',
-      shadow: 'rgba(30, 10, 10, 0.5)',
-    },
-  };
-
   const requestedPalette = params.get('palette');
   const initialPalette =
-    requestedPalette && palettes[requestedPalette] ? requestedPalette : 'classic';
+    requestedPalette && COLOR_PRESETS[requestedPalette] ? requestedPalette : 'classic';
 
   let mini = null;
   let palette = initialPalette;
@@ -213,6 +77,7 @@
     initialTheme: initialNight ? 'dark' : 'light',
     syncDocument: true,
     persist: initialPersist,
+    palette: initialPalette,
     storageKey: storeKey,
     metaThemeColor: true,
     ariaLabel: '昼夜主题开关',
@@ -227,6 +92,7 @@
     size: 22,
     defaultChecked: hero.checked,
     syncDocument: false,
+    palette: initialPalette,
     persist: false,
     ariaLabel: '预览开关',
     onChange: (night) => {
@@ -279,6 +145,7 @@
       `  speed: ${Number(speed.toFixed(2))},`,
       `  autoFold: ${autoFold},`,
       `  showLabel: ${showLabel},`,
+      `  palette: '${palette}',`,
     ];
     if (showLabel) {
       lines.push("  labels: { off: '切换深色', on: '切换浅色' },");
@@ -344,19 +211,34 @@
   });
 
   paletteInput.addEventListener('change', () => {
-    palette = paletteInput.value;
-    const colors = palettes[palette] || {};
-    hero.setColors(colors);
-    mini?.setColors(colors);
-    updateSnippet();
+    applyPalette(paletteInput.value);
   });
 
+  function buildPaletteSelect() {
+    const groups = new Map();
+    Object.entries(COLOR_PRESETS).forEach(([id, preset]) => {
+      if (!preset || !preset.colors) return;
+      let group = groups.get(preset.group);
+      if (!group) {
+        const meta = PALETTE_GROUPS[preset.group];
+        group = document.createElement('optgroup');
+        group.label = meta ? `${meta.labelZh} / ${meta.label}` : preset.group;
+        paletteInput.appendChild(group);
+        groups.set(preset.group, group);
+      }
+      const option = document.createElement('option');
+      option.value = id;
+      option.textContent = `${preset.labelZh} / ${preset.label}`;
+      group.appendChild(option);
+    });
+  }
+
   function applyPalette(name) {
+    if (!COLOR_PRESETS[name]) return;
     palette = name;
     paletteInput.value = name;
-    const colors = palettes[name] || {};
-    hero.setColors(colors);
-    mini?.setColors(colors);
+    hero.setOptions({ palette: name });
+    mini?.setOptions({ palette: name });
     updateSnippet();
   }
 
@@ -402,6 +284,7 @@
   widthQueries.mobile.addEventListener?.('change', applyResponsiveSize);
   widthQueries.tablet.addEventListener?.('change', applyResponsiveSize);
 
+  buildPaletteSelect();
   applyPalette(initialPalette);
   updateHint();
   updateSnippet();

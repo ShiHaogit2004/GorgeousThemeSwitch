@@ -117,16 +117,7 @@
 
           <div class="control control--select">
             <label for="palette">配色</label>
-            <select id="palette">
-              <option value="classic">经典 / Classic</option>
-              <option value="klein">克莱因蓝 / Klein Blue</option>
-              <option value="hermes">爱马仕橙 / Hermès</option>
-              <option value="morandi">莫兰迪 / Morandi</option>
-              <option value="sage">鼠尾草 / Sage</option>
-              <option value="cyber">赛博 / Cyber</option>
-              <option value="midnight">午夜 / Midnight</option>
-              <option value="ember">余烬 / Ember</option>
-            </select>
+            <select id="palette"></select>
           </div>
         </div>
 
@@ -237,6 +228,7 @@ const { switchProps } = useGorgeousTheme({
           <li><span class="options__name"><code>showLabel</code> / <code>labels</code></span><span>显示“切换深色 / 切换浅色”，可自定义文案、位置、字号。</span></li>
           <li><span class="options__name"><code>syncDocument</code></span><span>同步 <code>data-theme</code>、<code>color-scheme</code>、暗色 class 和 theme-color。</span></li>
           <li><span class="options__name"><code>persist</code> / <code>system</code></span><span>localStorage 记忆，或首次跟随 <code>prefers-color-scheme</code>。</span></li>
+          <li><span class="options__name"><code>palette</code></span><span>15 套内置色系；<code>colors</code> 可逐项覆盖预设。</span></li>
           <li><span class="options__name"><code>colors</code> / <code>--gts-*</code></span><span>天空、太阳、月亮、星星、云和月坑颜色都可覆盖。</span></li>
         </ul>
         <a class="text-link" href="README-zh.md">完整 API、事件与参数表 → 中文 README</a>

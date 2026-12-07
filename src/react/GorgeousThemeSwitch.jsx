@@ -31,6 +31,7 @@ const OPTION_KEYS = [
   'labelWeight',
   'labelColor',
   'colors',
+  'palette',
   'className',
   'style',
   'id',
@@ -143,6 +144,7 @@ export const GorgeousThemeSwitch = forwardRef(function GorgeousThemeSwitch(props
       setAutoFold: (enabled, delay) => instanceRef.current?.setAutoFold(enabled, delay),
       setDisabled: (disabled) => instanceRef.current?.setDisabled(disabled),
       setColors: (colors) => instanceRef.current?.setColors(colors),
+      setPalette: (palette) => instanceRef.current?.setPalette(palette),
       setOptions: (options) => instanceRef.current?.setOptions(options),
     }),
     []

@@ -18,13 +18,28 @@ Night state after auto-fold:
 - **One core, three ways to use it**: a vanilla class, a `<gorgeous-theme-switch>` custom element, and React / Vue adapters.
 - **Configurable size and speed**: `size` from 12–320 px (presets 22–110), `speed` from 0.25×–4×; every JS keyframe and CSS transition scales together.
 - **Real-page integration**: `syncDocument` maintains `data-theme`, `color-scheme`, optional dark/light classes, and `<meta name="theme-color">`; it also supports localStorage persistence, system preference, and cross-tab sync.
-- **Themeable**: sky, sun, moon, craters, stars, clouds, glow, rim highlights, and shadows can be overridden through `colors` or `--gts-*` CSS variables.
+- **Themeable**: 15 built-in palettes via `palette`, plus per-key `colors` overrides and full `--gts-*` CSS variable control.
 - **Accessible by default**: `role="switch"`, `aria-checked`, Space/Enter, a visible focus ring, and `prefers-reduced-motion`.
 - **Original details preserved**: the 66 → 63 rebound, the moon slide, the secondary cloud bounce, the five staggered stars, and the `42 / 41 / −59` auto-fold geometry.
 
 ## Color presets
 
-The demo ships with eight curated palettes: Classic, Klein Blue, Hermès Orange, Morandi, Sage, Cyber, Midnight, and Ember. Pick one in the Playground; every preset maps to the same `colors` keys and `--gts-*` variables, so you can keep tuning it.
+The core ships with 15 built-in palettes. Pick one with the `palette` option; `colors` overrides individual keys.
+
+```js
+const theme = new GorgeousThemeSwitch('#theme', {
+  palette: 'navy',
+  colors: { sun: '#ffcc00' }, // wins over the preset's sun
+});
+```
+
+| Group | Preset IDs |
+| --- | --- |
+| Classics | `classic`, `tiffany`, `bordeaux`, `navy`, `forest`, `champagne`, `bauhaus`, `monochrome` |
+| Signature | `klein`, `hermes`, `morandi`, `sage`, `cyber` |
+| Mood | `midnight`, `ember` |
+
+The Playground exposes the same list, grouped in the palette select. Priority is **CSS defaults < `palette` < `colors`**. The registry is exported as `COLOR_PRESETS` (along with `PALETTE_GROUPS`) for building your own selector.
 
 ![Palette presets](screenshots/palettes.png)
 
@@ -175,7 +190,8 @@ The Vue `useGorgeousTheme` returns `{ isDark, theme, setTheme, toggle, switchPro
 | `initialTheme` | `'light' \| 'dark' \| 'system'` | — | Initial theme; takes precedence over `defaultChecked`. |
 | `system` | boolean | `false` | Start from `prefers-color-scheme`. |
 | `followSystem` | boolean | `false` | Keep following system theme changes until the user interacts. |
-| `colors` | object | — | Override scene colors; see the color table below. |
+| `palette` | string | — | Built-in palette ID, e.g. `navy`, `tiffany`, `klein`. See [Color presets](#color-presets). |
+| `colors` | object | — | Per-key color overrides; wins over `palette`. See the color table below. |
 | `className` | string | — | Added to the internal `<button class="gts">`. |
 | `style` | object \| string | — | Inline style for the internal button. |
 | `id` | string | — | ID for the internal button. |
@@ -210,6 +226,7 @@ theme.setSize(72);
 theme.setSpeed(1.5);
 theme.setAutoFold(true, 300);
 theme.setDisabled(true);
+theme.setPalette('navy');
 theme.setColors({ nightSky: '#0b1020', sun: '#ffd166' });
 theme.setOptions({ autoFold: true, showLabel: true });
 theme.destroy();
@@ -306,7 +323,7 @@ You can also override them directly in your own CSS:
 
 `<gorgeous-theme-switch>` supports:
 
-`checked`, `default-checked`, `size`, `speed`, `auto-fold`, `auto-fold-delay`, `show-label`, `label`, `label-on`, `label-off`, `label-left`, `sync-document`, `persist`, `storage-key`, `disabled`, `animate`, `hover` / `no-hover`, `aria-label`, `theme-attribute`, `dark-class`, `light-class`, `meta-theme-color`, `initial-theme` / `theme`, and `colors` (JSON string).
+`checked`, `default-checked`, `size`, `speed`, `auto-fold`, `auto-fold-delay`, `show-label`, `label`, `label-on`, `label-off`, `label-left`, `sync-document`, `persist`, `storage-key`, `disabled`, `animate`, `hover` / `no-hover`, `aria-label`, `theme-attribute`, `dark-class`, `light-class`, `meta-theme-color`, `initial-theme` / `theme`, `palette`, and `colors` (JSON string).
 
 Attribute changes are applied to the existing instance through `setOptions`; the `checked` attribute reflects the internal state. For complex configuration, prefer the JS class or a React/Vue adapter.
 
@@ -355,6 +372,7 @@ Source:
 
 ```
 src/core/gts-core.js      # core class, options, page theme, custom element
+src/core/palettes.js    # built-in color presets
 src/core/scene.js         # SVG scene translated from XAML
 src/core/gts-core.css     # component styles (gts- prefix, no global leakage)
 src/react/GorgeousThemeSwitch.jsx
@@ -366,7 +384,7 @@ examples/                 # React / Vue real-page examples
 ```
 
 The demo page also works over `file://`; alternatively run `npx serve .`.
-Query parameters: `?theme=night`, `?autofold=1`, `?persist=1`, `?palette=klein` (also `hermes`, `morandi`, `sage`, `cyber`, `midnight`, `ember`).
+Query parameters: `?theme=night`, `?autofold=1`, `?persist=1`, `?palette=navy` (any ID from the Color presets table).
 
 ## Accessibility
 

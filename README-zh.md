@@ -18,13 +18,28 @@
 - **一个核心，三种用法**：原生类 / `<gorgeous-theme-switch>` Web Component / React / Vue 适配层。
 - **尺寸、速度可调**：`size` 12–320 px（预设 22–110），`speed` 0.25×–4×，所有关键帧与 CSS 过渡同步缩放。
 - **真实页面接入**：`syncDocument` 自动维护 `data-theme`、`color-scheme`、暗色 class 和 `<meta name="theme-color">`；支持 localStorage 持久化、系统主题和跨标签页同步。
-- **可自定义配色**：天空、太阳、月亮、月坑、星星、云、光晕、边缘高光/阴影都可以通过 `colors` 或 `--gts-*` CSS 变量覆盖。
+- **可自定义配色**：15 套内置 `palette` 预设，配合逐项 `colors` 覆盖和完整的 `--gts-*` CSS 变量。
 - **完整交互语义**：`role="switch"`、`aria-checked`、空格/回车、焦点环、`prefers-reduced-motion`。
 - **仍然保留原始细节**：66 → 63 的回弹、月亮滑入、云层二次回弹、5 颗星依次闪烁，以及自动折叠的 `42 / 41 / −59` 几何参数。
 
 ## 色系
 
-演示页内置八套配色：经典、克莱因蓝、爱马仕橙、莫兰迪、鼠尾草、赛博、午夜、余烬。在 Playground 的“配色”中选择即可；每套色系都对应同一组 `colors` 键和 `--gts-*` 变量，可以继续微调。
+核心内置 15 套配色，通过 `palette` 选项调用；`colors` 可以逐项覆盖预设。
+
+```js
+const theme = new GorgeousThemeSwitch('#theme', {
+  palette: 'navy',
+  colors: { sun: '#ffcc00' }, // 覆盖预设的太阳色
+});
+```
+
+| 分组 | 预设 ID |
+| --- | --- |
+| 经典 | `classic`、`tiffany`、`bordeaux`、`navy`、`forest`、`champagne`、`bauhaus`、`monochrome` |
+| 风格 | `klein`、`hermes`、`morandi`、`sage`、`cyber` |
+| 氛围 | `midnight`、`ember` |
+
+Playground 的“配色”下拉框按同样顺序分组展示。优先级：**CSS 默认值 < `palette` < `colors`**。注册表也导出为 `COLOR_PRESETS`（以及 `PALETTE_GROUPS`），可自行构建选择器。
 
 ![色系](screenshots/palettes.png)
 
@@ -175,7 +190,8 @@ Vue 的 `useGorgeousTheme` 返回 `{ isDark, theme, setTheme, toggle, switchProp
 | `initialTheme` | `'light' \| 'dark' \| 'system'` | — | 初始主题；优先于 `defaultChecked`。 |
 | `system` | boolean | `false` | 初始跟随 `prefers-color-scheme`。 |
 | `followSystem` | boolean | `false` | 在用户手动操作前持续跟随系统主题变化。 |
-| `colors` | object | — | 覆盖场景颜色，见下方颜色变量。 |
+| `palette` | string | — | 内置配色 ID，如 `navy`、`tiffany`、`klein`，见[色系](#色系)。 |
+| `colors` | object | — | 逐项覆盖颜色，优先级高于 `palette`；见下方颜色变量。 |
 | `className` | string | — | 附加到内部 `<button class="gts">`。 |
 | `style` | object \| string | — | 附加到内部按钮的内联样式。 |
 | `id` | string | — | 内部按钮 id。 |
@@ -212,6 +228,7 @@ theme.setSize(72);
 theme.setSpeed(1.5);
 theme.setAutoFold(true, 300);
 theme.setDisabled(true);
+theme.setPalette('navy');
 theme.setColors({ nightSky: '#0b1020', sun: '#ffd166' });
 theme.setOptions({ autoFold: true, showLabel: true });
 theme.destroy();
@@ -308,7 +325,7 @@ new GorgeousThemeSwitch('#theme', {
 
 `<gorgeous-theme-switch>` 支持：
 
-`checked`、`default-checked`、`size`、`speed`、`auto-fold`、`auto-fold-delay`、`show-label`、`label`、`label-on`、`label-off`、`label-left`、`sync-document`、`persist`、`storage-key`、`disabled`、`animate`、`hover` / `no-hover`、`aria-label`、`theme-attribute`、`dark-class`、`light-class`、`meta-theme-color`、`initial-theme` / `theme`、`colors`（JSON 字符串）。
+`checked`、`default-checked`、`size`、`speed`、`auto-fold`、`auto-fold-delay`、`show-label`、`label`、`label-on`、`label-off`、`label-left`、`sync-document`、`persist`、`storage-key`、`disabled`、`animate`、`hover` / `no-hover`、`aria-label`、`theme-attribute`、`dark-class`、`light-class`、`meta-theme-color`、`initial-theme` / `theme`、`palette`、`colors`（JSON 字符串）。
 
 属性变化会通过 `setOptions` 应用到已有实例；`checked` 属性会随内部状态反射。复杂配置建议使用 JS 类或 React/Vue 封装。
 
@@ -355,6 +372,7 @@ dist/gts.css        # 组件样式
 
 ```
 src/core/gts-core.js      # 核心类、选项、页面主题、自定义元素
+src/core/palettes.js    # 内置色系预设
 src/core/scene.js         # 从 XAML 转写的 SVG 场景
 src/core/gts-core.css     # 组件样式（gts- 前缀，无全局污染）
 src/react/GorgeousThemeSwitch.jsx
@@ -366,7 +384,7 @@ examples/                 # React / Vue 真实页面示例
 ```
 
 演示页直接打开 `index.html` 即可（file:// 也能运行）；也可以 `npx serve .`。
-支持 Query 参数：`?theme=night`、`?autofold=1`、`?persist=1`、`?palette=klein`（也支持 `hermes`、`morandi`、`sage`、`cyber`、`midnight`、`ember`）。
+支持 Query 参数：`?theme=night`、`?autofold=1`、`?persist=1`、`?palette=navy`（可用色系表中的任意 ID）。
 
 ## 可访问性
 
